@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Интерактивная школа системного анализа: обучение с нуля до Junior System Analyst.">
+<title>System Analyst — обучение с нуля</title>
+<style>
+:root{--navy:#14243b;--navy2:#203957;--blue:#3978c6;--blue-light:#eaf2fc;--ink:#1c2938;--muted:#718096;--line:#e5eaf0;--bg:#f5f7fa;--white:#fff;--green:#16865e;--green-bg:#e8f6ef;--amber:#a96813;--amber-bg:#fff5e5;--shadow:0 10px 30px rgba(24,42,65,.07);--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh}.topbar{height:72px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100vw - 1280px)/2));position:sticky;top:0;z-index:10;box-shadow:0 4px 18px #0b1b2d22}.brand{display:flex;gap:12px;align-items:center;font-weight:800;letter-spacing:.06em}.brand-mark{width:40px;height:40px;border-radius:12px;background:#2d527d;display:grid;place-items:center;font-size:21px}.brand small{display:block;color:#b8c8da;font-size:11px;letter-spacing:0;font-weight:500}.top-actions{display:flex;align-items:center;gap:12px}.level{border:1px solid #ffffff33;border-radius:999px;padding:6px 12px;color:#d9e7f5;font-size:12px}.avatar{width:36px;height:36px;border-radius:50%;background:#e7eff9;color:#21446c;display:grid;place-items:center;font-weight:800}.layout{max-width:1280px;margin:28px auto;padding:0 24px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:26px}.sidebar{align-self:start;position:sticky;top:96px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}.side-label{font-size:10px;color:#9aa6b5;font-weight:800;letter-spacing:.12em;margin:8px 10px 12px}.nav{display:flex;flex-direction:column;gap:5px}.nav button{border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:11px;color:#5d6b7c;display:flex;align-items:center;gap:11px;font-weight:600}.nav button:hover,.nav button.active{background:var(--blue-light);color:#245b9d}.nav .ico{width:20px;text-align:center;font-size:17px}.sidebar-note{margin-top:20px;padding:14px;background:#f4f7fb;border-radius:13px;font-size:12px;color:#64748b}.sidebar-note strong{display:block;color:#30445e;margin-bottom:4px}.main{min-width:0}.welcome{background:linear-gradient(120deg,#14243b,#24496f);color:#fff;border-radius:22px;padding:28px 30px;box-shadow:var(--shadow);position:relative;overflow:hidden}.welcome:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #ffffff18;border-radius:50%;right:-60px;top:-145px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff06}.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#a9c5e2;font-weight:800}.welcome h1{font-size:clamp(25px,4vw,36px);line-height:1.15;margin:8px 0}.welcome p{color:#d2dfec;margin:0;max-width:600px}.welcome-grid{display:grid;grid-template-columns:1fr 260px;gap:20px;align-items:center;position:relative;z-index:1}.progress-card{background:#ffffff12;border:1px solid #ffffff22;border-radius:16px;padding:16px}.progress-head{display:flex;justify-content:space-between;font-size:12px;color:#dbe8f4}.progress-number{font-size:27px;font-weight:800;color:#fff}.progress-track{height:8px;background:#ffffff30;border-radius:99px;overflow:hidden;margin:8px 0}.progress-fill{height:100%;background:#67d1a1;width:0%;transition:width .3s}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 24px}.stat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px 18px}.stat strong{font-size:23px;display:block;color:#213c5b}.stat span{font-size:12px;color:var(--muted)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:25px 0 14px}.section-head h2{font-size:21px;margin:0}.section-head p{font-size:12px;color:var(--muted);margin:3px 0 0}.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}.continue{display:flex;align-items:center;justify-content:space-between;gap:18px}.continue h3{margin:6px 0;font-size:18px}.continue p{margin:0;color:var(--muted);font-size:13px}.tag{display:inline-flex;align-items:center;border-radius:999px;padding:5px 10px;background:var(--green-bg);color:var(--green);font-size:11px;font-weight:800}.primary,.secondary,.ghost{border:0;border-radius:11px;padding:11px 16px;font-weight:700}.primary{background:var(--blue);color:#fff}.primary:hover{background:#2866af}.secondary{background:var(--blue-light);color:#245b9d}.ghost{background:#f2f5f8;color:#4d6077}.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.module{border:1px solid var(--line);border-radius:15px;padding:15px;background:#fff;display:flex;gap:13px;align-items:flex-start;cursor:pointer;transition:.15s}.module:hover{border-color:#a9c6e9;transform:translateY(-1px)}.module-num{width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:#f0f4f9;display:grid;place-items:center;font-weight:800;color:#49617d}.module.done .module-num{background:var(--green-bg);color:var(--green)}.module h3{font-size:13px;margin:1px 0 4px}.module p{font-size:11px;color:var(--muted);margin:0}.module-status{font-size:10px;color:#8b98a8;margin-top:6px}.view{display:none}.view.active{display:block}.page-title{margin:0 0 5px;font-size:27px}.sub{color:var(--muted);margin:0 0 20px;font-size:13px}.lesson-layout{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:18px}.lesson-content h2{font-size:20px;margin:22px 0 8px}.lesson-content h3{font-size:16px;margin:18px 0 7px}.lesson-content p{color:#455468}.lesson-content li{margin:7px 0;color:#455468}.callout{padding:15px 17px;background:#f0f6fd;border-left:4px solid var(--blue);border-radius:10px;margin:16px 0}.callout strong{color:#244f7f}.diagram{display:flex;flex-direction:column;align-items:center;gap:8px;margin:20px 0}.diagram-box{width:min(100%,360px);padding:13px;border-radius:12px;text-align:center;border:1px solid #dce7f4;background:#f3f7fc;font-weight:700}.diagram-box.analyst{background:#e8f6ef;border-color:#ccebd9;color:#176c4e}.arrow{color:#8a9aab;font-size:20px}.lesson-side .card{position:sticky;top:94px;margin-bottom:12px}.lesson-side h3{margin:0 0 10px;font-size:14px}.term{padding:9px 0;border-bottom:1px solid var(--line)}.term:last-child{border:0}.term b{display:block;font-size:12px}.term span{font-size:11px;color:var(--muted)}.quiz{margin-top:20px;border:1px solid var(--line);border-radius:16px;padding:20px;background:#fff}.quiz h3{margin:0 0 7px}.option{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:11px;margin:9px 0;cursor:pointer}.option:hover{border-color:#9bbce2;background:#f8fbff}.option input{margin-top:5px;accent-color:var(--blue)}.feedback{padding:13px;border-radius:11px;margin:12px 0;font-size:13px}.feedback.good{background:var(--green-bg);color:#176c4e}.feedback.bad{background:var(--amber-bg);color:#85540f}.field{width:100%;border:1px solid #d9e1ea;border-radius:11px;padding:12px;resize:vertical;min-height:105px;outline:none}.field:focus{border-color:#77a5d8;box-shadow:0 0 0 3px #3978c61a}.practice-card{margin-bottom:13px}.practice-card h3{margin:4px 0 7px}.practice-card p{color:#64748b;font-size:13px}.program-row{display:flex;gap:14px;align-items:center;padding:14px;border-bottom:1px solid var(--line);cursor:pointer}.program-row:last-child{border:0}.program-row:hover{background:#f8fbff}.program-icon{width:40px;height:40px;border-radius:12px;background:#eff4fa;display:grid;place-items:center;font-weight:800;color:#49617d}.program-row strong{font-size:13px}.program-row small{display:block;color:var(--muted);font-size:11px}.dictionary-search{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;margin:5px 0 14px}.term-row{padding:14px;border-bottom:1px solid var(--line)}.term-row b{display:block}.term-row span{font-size:12px;color:var(--muted)}.footer{text-align:center;color:#9aa6b5;font-size:11px;padding:30px 0 10px}.toast{position:fixed;bottom:22px;right:22px;background:#183653;color:#fff;padding:13px 17px;border-radius:12px;box-shadow:var(--shadow);display:none;z-index:20}.toast.show{display:block}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:static;padding:10px}.nav{display:grid;grid-template-columns:repeat(3,1fr)}.nav button{justify-content:center;font-size:12px;padding:9px 5px}.side-label,.sidebar-note{display:none}.lesson-layout{grid-template-columns:1fr}.lesson-side{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.lesson-side .card{position:static}.welcome-grid{grid-template-columns:1fr}.progress-card{max-width:360px}}@media(max-width:600px){.topbar{padding:0 15px;height:62px}.layout{padding:0 13px;margin:15px auto}.brand{font-size:13px}.level{display:none}.welcome{padding:22px 19px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:19px}.stat span{font-size:10px}.module-grid{grid-template-columns:1fr}.continue{align-items:flex-start;flex-direction:column}.lesson-side{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.card{padding:16px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">⌘</div><div>SYSTEM ANALYST<small>Твоя школа системного анализа</small></div></div>
+  <div class="top-actions"><span class="level">Уровень 0 · Новичок</span><div class="avatar">SA</div></div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+  <div class="side-label">ОБУЧЕНИЕ</div>
+  <nav class="nav">
+    <button class="active" data-view="dashboard"><span class="ico">⌂</span>Главная</button>
+    <button data-view="program"><span class="ico">▤</span>Программа</button>
+    <button data-view="lesson"><span class="ico">▣</span>Уроки</button>
+    <button data-view="practice"><span class="ico">✎</span>Практика</button>
+    <button data-view="dictionary"><span class="ico">Aа</span>Словарь</button>
+    <button data-view="results"><span class="ico">▥</span>Мои результаты</button>
+  </nav>
+  <div class="sidebar-note"><strong>Твой учебный ритм</strong>30–60 минут каждый день. Главное — регулярность и практика.</div>
+</aside>
+<main class="main">
+<section id="dashboard" class="view active">
+  <div class="welcome"><div class="welcome-grid"><div><div class="eyebrow">ТВОЙ ПУТЬ В IT НАЧИНАЕТСЯ ЗДЕСЬ</div><h1>От новичка до<br>Junior System Analyst</h1><p>Изучай системный анализ постепенно: понятная теория, жизненные примеры, практические задания и реальные учебные проекты.</p></div><div class="progress-card"><div class="progress-head"><span>Прогресс курса</span><span id="progressPct">0%</span></div><div class="progress-number" id="progressCount">0 / 12 модулей</div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="progress-head"><span>Продолжай в своём темпе</span><span>✦</span></div></div></div></div>
+  <div class="stats"><div class="stat"><strong id="statLessons">0</strong><span>Завершено уроков</span></div><div class="stat"><strong id="statTasks">0</strong><span>Выполнено заданий</span></div><div class="stat"><strong>12</strong><span>Учебных модулей</span></div></div>
+  <div class="section-head"><div><h2>Продолжить обучение</h2><p>Твой следующий шаг — первый урок</p></div></div>
+  <div class="card continue"><div><span class="tag">Модуль 1 · Урок 1</span><h3>Кто такой системный аналитик?</h3><p>Познакомимся с профессией, ролью аналитика и его задачами.</p></div><button class="primary" onclick="showView('lesson')">Перейти к уроку →</button></div>
+  <div class="section-head"><div><h2>Твоя программа</h2><p>12 последовательных модулей от основ IT до итогового проекта</p></div><button class="secondary" onclick="showView('program')">Вся программа</button></div>
+  <div class="module-grid" id="dashboardModules"></div>
+</section>
+<section id="program" class="view">
+  <h1 class="page-title">Программа обучения</h1><p class="sub">12 модулей. Проходим последовательно — от простого к сложному.</p>
+  <div class="card" id="programList"></div>
+</section>
+<section id="lesson" class="view">
+  <span class="tag">МОДУЛЬ 1 · УРОК 1</span><h1 class="page-title" style="margin-top:10px">Кто такой системный аналитик?</h1><p class="sub">Время: 30–40 минут · Начальный уровень · Без предварительных знаний</p>
+  <div class="lesson-layout">
+    <article class="card lesson-content">
+      <h2>1. Знакомство с профессией</h2>
+      <p>Представь ситуацию: компания хочет создать приложение, через которое клиент сможет подключить интернет, посмотреть свой тариф и оплатить услуги.</p>
+      <p>Заказчик говорит программистам: «Сделайте мне удобное приложение». Но программисты пока не знают, какие именно функции нужны, как будет проходить регистрация и что делать, если оплата не прошла.</p>
+      <div class="callout"><strong>Здесь появляется системный аналитик.</strong><br>Он помогает выяснить, что именно нужно заказчику, и подробно описывает, как должна работать будущая система.</div>
+      <h2>2. Простое определение</h2>
+      <p><b>Системный аналитик (System Analyst)</b> — специалист, который изучает потребности заказчика, анализирует работу будущей системы и переводит требования в понятные инструкции для команды разработки.</p>
+      <div class="diagram">
+        <div class="diagram-box">👔 Заказчик (Customer)<br><small>Объясняет, что ему нужно</small></div><div class="arrow">↓</div>
+        <div class="diagram-box analyst">🔎 Системный аналитик<br><small>Изучает, анализирует и описывает требования</small></div><div class="arrow">↓</div>
+        <div class="diagram-box">💻 Разработчики (Developers)<br><small>Создают программу по требованиям</small></div><div class="arrow">↓</div>
+        <div class="diagram-box">✓ Готовая информационная система</div>
+      </div>
+      <h2>3. Что делает аналитик каждый день?</h2>
+      <ul><li><b>Собирает требования</b> — выясняет потребности заказчика.</li><li><b>Анализирует</b> — продумывает логику работы системы.</li><li><b>Создаёт схемы</b> — показывает, как взаимодействуют пользователи и системы.</li><li><b>Пишет документацию</b> — подробно описывает требования.</li><li><b>Общается с командой</b> — помогает разработчикам понять задачу.</li><li><b>Проверяет результат</b> — сверяет готовую систему с требованиями.</li></ul>
+      <h2>4. Запоминаем термины</h2>
+      <p>Не нужно заучивать всё сразу. Возвращайся к словарю по мере обучения.</p>
+      <div class="callout"><b>System Analyst</b> — системный аналитик.<br><b>Customer</b> — заказчик.<br><b>Developer</b> — разработчик.<br><b>Requirements</b> — требования.<br><b>Information System</b> — информационная система.</div>
+      <h2>5. Проверка знаний</h2>
+      <div class="quiz">
+        <h3>Вопрос 1 из 1</h3><p>Кто такой системный аналитик?</p>
+        <label class="option"><input type="radio" name="quiz" value="a"> Человек, который только пишет программный код.</label>
+        <label class="option"><input type="radio" name="quiz" value="b"> Специалист, который анализирует потребности и описывает, как должна работать система.</label>
+        <label class="option"><input type="radio" name="quiz" value="c"> Человек, который ремонтирует компьютеры.</label>
+        <button class="primary" onclick="checkQuiz()">Проверить ответ</button><div id="quizFeedback" aria-live="polite"></div>
+      </div>
+      <h2>6. Первая самостоятельная работа</h2>
+      <p>Представь, что оператор связи хочет создать приложение для клиентов. Напиши минимум три функции, которые должны быть доступны абоненту.</p>
+      <div class="callout"><b>Пример:</b> клиент должен иметь возможность посмотреть остаток интернет-трафика.</div>
+      <textarea id="homework" class="field" placeholder="1. Клиент должен иметь возможность...&#10;2. ...&#10;3. ..."></textarea>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="secondary" onclick="saveHomework()">Сохранить ответ</button><button class="primary" onclick="completeLesson()">Завершить урок</button></div>
+      <div id="homeworkFeedback" aria-live="polite"></div>
+    </article>
+    <aside class="lesson-side">
+      <div class="card"><h3>В этом уроке</h3><div class="term"><b>01 · Профессия</b><span>Кто такой аналитик</span></div><div class="term"><b>02 · Роль</b><span>Связь бизнеса и IT</span></div><div class="term"><b>03 · Задачи</b><span>Чем занимается аналитик</span></div><div class="term"><b>04 · Проверка</b><span>Тест и домашняя работа</span></div></div>
+      <div class="card"><h3>Подсказка новичку</h3><p style="font-size:12px;color:#718096;margin:0">Не стремись запомнить все слова сразу. Сначала пойми смысл на примерах. Ошибки — нормальная часть обучения.</p></div>
+    </aside>
+  </div>
+</section>
+<section id="practice" class="view">
+  <h1 class="page-title">Практическая лаборатория</h1><p class="sub">Учись применять знания на задачах, похожих на реальные рабочие ситуации.</p>
+  <div class="card practice-card"><span class="tag">Практика №1 · Начальный уровень</span><h3>Придумываем функции приложения</h3><p>Оператор связи разрабатывает приложение для абонентов. Пример функции: просмотр баланса.</p><p><b>Задание:</b> предложи ещё три функции приложения и объясни, зачем они нужны клиенту.</p><textarea class="field" id="practice1" placeholder="Функция 1 — ...&#10;Зачем нужна — ..."></textarea><button class="primary" style="margin-top:10px" onclick="savePractice()">Сохранить практическую работу</button><div id="practiceFeedback"></div></div>
+  <div class="card practice-card"><span class="tag" style="background:#f0f3f7;color:#66778b">Практика №2 · Для закрепления</span><h3>Определяем участников системы</h3><p>В приложении есть абонент, оператор поддержки и система оплаты. Кто из них пользуется приложением, а какие системы могут обмениваться данными?</p><textarea class="field" id="practice2" placeholder="Мой ответ..."></textarea><button class="secondary" style="margin-top:10px" onclick="savePractice2()">Сохранить ответ</button><div id="practiceFeedback2"></div></div>
+  <div class="callout"><b>Как будет оцениваться практика:</b> полнота ответа, логика, понятность формулировок и умение смотреть на задачу глазами пользователя. На следующих модулях добавим более формальные критерии.</div>
+</section>
+<section id="dictionary" class="view">
+  <h1 class="page-title">Словарь IT-терминов</h1><p class="sub">Английские термины, перевод и простое объяснение.</p>
+  <input class="dictionary-search" id="dictSearch" placeholder="Найти термин..." oninput="filterDictionary()">
+  <div class="card" id="dictionaryList"></div>
+</section>
+<section id="results" class="view">
+  <h1 class="page-title">Мои результаты</h1><p class="sub">Твои достижения и сохранённые учебные ответы.</p>
+  <div class="stats"><div class="stat"><strong id="resultLessons">0</strong><span>Завершено уроков</span></div><div class="stat"><strong id="resultTasks">0</strong><span>Сохранено заданий</span></div><div class="stat"><strong id="resultQuiz">—</strong><span>Последний тест</span></div></div>
+  <div class="card"><h3>Текущий статус</h3><p id="resultStatus" style="color:#718096">Ты только начинаешь обучение. Пройди первый урок, чтобы увидеть первые результаты.</p><button class="primary" onclick="showView('lesson')">Продолжить обучение</button></div>
+</section>
+<div class="footer">SYSTEM ANALYST · Учебный прототип · Обучение с нуля</div>
+</main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+</div>
+<script>
+const modules=[
+"Введение в профессию системного аналитика","Основы информационных технологий","Сбор и анализ требований","UML и моделирование систем","Базы данных и SQL","API и интеграция информационных систем","Техническая документация","Agile, Scrum и Jira","Основы тестирования","Архитектура информационных систем","BPMN и бизнес-процессы","Итоговая подготовка Junior System Analyst"
+];
+const descriptions=[
+"Роль аналитика, обязанности и место в IT-команде.","Серверы, клиенты, базы данных и устройство приложений.","Интервью, функциональные и нефункциональные требования.","Use Case, Activity, Sequence и другие диаграммы.","Таблицы, связи, SQL-запросы и основы проектирования БД.","REST API, HTTP, JSON, запросы и интеграции.","Технические задания, SRS, User Stories и критерии приёмки.","Agile, Scrum, Kanban, спринты и задачи в Jira.","Тест-кейсы, чек-листы, баг-репорты и приёмка.","Монолит, микросервисы, компоненты и взаимодействие сервисов.","BPMN, AS IS, TO BE и описание бизнес-процессов.","Три итоговых проекта, портфолио и подготовка к собеседованию."
+];
+const dictionary=[
+["System Analyst","Системный аналитик","Специалист, который анализирует требования и описывает работу будущей системы."],
+["Customer","Заказчик","Человек или организация, которая заказывает продукт или изменение системы."],
+["Developer","Разработчик","Специалист, который создаёт и изменяет программное обеспечение."],
+["Requirements","Требования","Описание того, что система должна делать и каким условиям соответствовать."],
+["Information System","Информационная система","Люди, программы, данные и технологии, работающие вместе для решения задач."],
+["Frontend","Фронтенд","Видимая часть приложения, с которой взаимодействует пользователь."],
+["Backend","Бэкенд","Серверная часть приложения, которая обрабатывает данные и правила работы."],
+["Database","База данных","Организованное хранилище информации."],
+["API","Программный интерфейс приложения","Набор правил, по которым программы обмениваются данными."],
+["User Story","Пользовательская история","Краткое описание потребности пользователя и пользы, которую он хочет получить."]
+];
+function getState(){try{return JSON.parse(localStorage.getItem('saLearning')||'{}')}catch(e){return {}}}
+let state=getState();
+function persist(){localStorage.setItem('saLearning',JSON.stringify(state));updateProgress()}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='results')renderResults()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+function moduleCard(i){const done=i===0&&state.lessonDone;return `<div class="module ${done?'done':''}" onclick="${i===0?"showView('lesson')":"showToast('Этот модуль откроется после освоения предыдущих тем.')"}"><div class="module-num">${done?'✓':String(i+1).padStart(2,'0')}</div><div><h3>${modules[i]}</h3><p>${descriptions[i]}</p><div class="module-status">${done?'Модуль начат':'Последовательно открывается в ходе обучения'}</div></div></div>`}
+function renderModules(){document.getElementById('dashboardModules').innerHTML=modules.slice(0,4).map((_,i)=>moduleCard(i)).join('');document.getElementById('programList').innerHTML=modules.map((m,i)=>`<div class="program-row" onclick="${i===0?"showView('lesson')":"showToast('Этот модуль откроется после предыдущих.')"}"><div class="program-icon">${i===0&&state.lessonDone?'✓':String(i+1).padStart(2,'0')}</div><div style="flex:1"><strong>${m}</strong><small>${descriptions[i]}</small></div><span style="color:#8b98a8;font-size:12px">${i===0?'Открыт':'По порядку'}</span></div>`).join('')}
+function updateProgress(){const done=state.lessonDone?1:0;const pct=Math.round(done/12*100);document.getElementById('progressPct').textContent=pct+'%';document.getElementById('progressCount').textContent=done+' / 12 модулей';document.getElementById('progressFill').style.width=pct+'%';document.getElementById('statLessons').textContent=done;document.getElementById('statTasks').textContent=[state.homework,state.practice1,state.practice2].filter(x=>x&&x.trim()).length;document.getElementById('resultLessons').textContent=done;document.getElementById('resultTasks').textContent=[state.homework,state.practice1,state.practice2].filter(x=>x&&x.trim()).length;renderModules()}
+function checkQuiz(){const selected=document.querySelector('input[name="quiz"]:checked');const box=document.getElementById('quizFeedback');if(!selected){box.innerHTML='<div class="feedback bad">Выбери один вариант ответа.</div>';return}if(selected.value==='b'){state.quiz='Верно';persist();box.innerHTML='<div class="feedback good"><b>Правильно! Молодец.</b><br>Системный аналитик выясняет потребности и переводит их в понятные требования для разработки.</div>'}else{state.quiz='Нужно повторить';persist();box.innerHTML='<div class="feedback bad"><b>Пока неверно. Попробуй ещё раз.</b><br>Подсказка: аналитик не обязательно программирует. Его основная задача — понять и описать, как должна работать система.</div>'}}
+function saveHomework(){const v=document.getElementById('homework').value.trim();if(!v){showToast('Сначала напиши свой ответ.');return}state.homework=v;persist();document.getElementById('homeworkFeedback').innerHTML='<div class="feedback good">Ответ сохранён в этом браузере. Можно вернуться и дополнить его.</div>';showToast('Домашняя работа сохранена')}
+function completeLesson(){const ans=document.querySelector('input[name="quiz"]:checked');const hw=document.getElementById('homework').value.trim();if(!ans||ans.value!=='b'){showToast('Сначала ответь правильно на тест.');return}if(!hw){showToast('Сначала выполни домашнее задание.');return}state.homework=hw;state.lessonDone=true;state.quiz='Верно';persist();document.getElementById('homeworkFeedback').innerHTML='<div class="feedback good"><b>Первый урок завершён!</b><br>Отличное начало. Твой прогресс обновлён.</div>';showToast('Поздравляем! Первый урок завершён.')}
+function savePractice(){const v=document.getElementById('practice1').value.trim();if(!v){showToast('Добавь ответ перед сохранением.');return}state.practice1=v;persist();document.getElementById('practiceFeedback').innerHTML='<div class="feedback good">Практическая работа сохранена.</div>';showToast('Ответ сохранён')}
+function savePractice2(){const v=document.getElementById('practice2').value.trim();if(!v){showToast('Добавь ответ перед сохранением.');return}state.practice2=v;persist();document.getElementById('practiceFeedback2').innerHTML='<div class="feedback good">Ответ сохранён.</div>';showToast('Ответ сохранён')}
+function renderDictionary(filter=''){document.getElementById('dictionaryList').innerHTML=dictionary.filter(x=>x.join(' ').toLowerCase().includes(filter.toLowerCase())).map(x=>`<div class="term-row"><b>${x[0]} — ${x[1]}</b><span>${x[2]}</span></div>`).join('')||'<p style="padding:14px;color:#718096">Ничего не найдено.</p>'}
+function filterDictionary(){renderDictionary(document.getElementById('dictSearch').value)}
+function renderResults(){document.getElementById('resultQuiz').textContent=state.quiz||'—';document.getElementById('resultStatus').textContent=state.lessonDone?'Первый урок завершён. Продолжай обучение и переходи к следующим темам.':'Ты только начинаешь обучение. Пройди первый урок, чтобы увидеть первые результаты.'}
+function init(){if(state.homework)document.getElementById('homework').value=state.homework;if(state.practice1)document.getElementById('practice1').value=state.practice1;if(state.practice2)document.getElementById('practice2').value=state.practice2;renderModules();renderDictionary();updateProgress()}
+init();
+</script>
+</body>
+</html>
